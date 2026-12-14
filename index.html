@@ -66,6 +66,18 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}details p{margin:10px 0 0;
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .cbox{background:#fff;border-top:3px solid var(--gold);border-radius:8px;padding:30px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .cbox p{margin:8px 0}.who{display:flex;align-items:center;gap:18px;margin-bottom:6px}.who img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}.who p{margin:0}
+.frm{background:#fff;border-top:3px solid var(--gold);border-radius:8px;padding:26px;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-top:22px}
+.frm .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frm label{display:block;font-size:.85rem;font-weight:600;color:var(--g);margin-bottom:12px}
+.frm input,.frm select,.frm textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #d9d2c1;border-radius:6px;font:inherit;font-size:.95rem;background:#fffdf8;color:#26302b}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+.frm textarea{resize:vertical;min-height:104px}
+.frm button{border:0;cursor:pointer;font:inherit}
+.frm button:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.frm .note{font-size:.82rem;color:#6b7a71;margin:12px 0 0}
+.frm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ok{background:#eef6f0;border-inline-start:3px solid var(--gold);padding:14px 16px;border-radius:6px;color:var(--g);font-weight:600;margin:14px 0 0}
+@media(max-width:600px){.frm .row{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}.gal img{width:100%;height:280px;object-fit:cover;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 footer{background:var(--g2);color:#cfc6a8;text-align:center;padding:34px 20px;font-size:.9rem}
 footer img{height:54px;background:#fff;border-radius:8px;padding:6px;margin-bottom:10px}
@@ -221,7 +233,41 @@ body{top:0!important}.skiptranslate iframe.skiptranslate,iframe.goog-te-banner-f
 
 <section id="contact"><div class="contact">
 <div><span class="eyebrow">Contact</span><h2>Request a quote</h2>
-<p class="lead">Tell us your product, quantity and destination. We reply with a price and terms.</p></div>
+<p class="lead">Tell us your product, quantity and destination. We reply with a price and terms.</p>
+<form id="inq" class="frm" action="https://formsubmit.co/mosobhy4999@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New quote request from the Orvia website">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_blacklist" value="casino, viagra, crypto investment, backlinks, seo services">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row">
+<label>Your name<input type="text" name="name" autocomplete="name" required></label>
+<label>Company<input type="text" name="company" autocomplete="organization"></label>
+</div>
+<div class="row">
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Country / destination<input type="text" name="country" autocomplete="country-name"></label>
+</div>
+<div class="row">
+<label>Product<select name="product">
+<option>Fresh strawberries (trial pallet)</option>
+<option>IQF frozen strawberries</option>
+<option>IQF frozen blueberries</option>
+<option>IQF frozen grapes</option>
+<option>IQF frozen mango</option>
+<option>IQF frozen pomegranate</option>
+<option>IQF frozen apricot</option>
+<option>IQF frozen mixed fruit</option>
+<option>IQF frozen mixed vegetables</option>
+<option>Other / not sure yet</option>
+</select></label>
+<label>Quantity / packing<input type="text" name="quantity" placeholder="e.g. 1 pallet, 5 kg cartons"></label>
+</div>
+<label>Message<textarea name="message" rows="4" required placeholder="Product, quantity, destination, timing."></textarea></label>
+<button class="btn" type="submit" data-wait="Sending..." data-done="Thank you, your inquiry reached us. We reply within one business day.">Send inquiry</button>
+<p class="note">We reply within one business day. You can also message us on WhatsApp.</p>
+<p id="inq-status" class="ok" role="status" aria-live="polite" hidden></p>
+</form></div>
 <div class="cbox"><div class="who"><img src="10-mohamed.jpg" alt="Mohamed Sobhy"><p><strong>Mohamed Sobhy</strong><br>Export Manager &amp; Operations Manager</p></div>
 <p>Email: <a class="co-email" href="mailto:mosobhy4999@gmail.com">mosobhy4999@gmail.com</a></p>
 <p>WhatsApp: <a href="https://wa.me/201090283194">+20 109 028 3194</a></p>
@@ -237,4 +283,20 @@ document.querySelectorAll("[data-product]").forEach(function(a){a.href="mailto:"
 </script>
 <script>function gtInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'zh-CN,es,fr,de,ru,pt,tr,it,nl,hi,ja,ko,pl,id,fa,ur,bn,sv,uk,el,ro,cs,he,th,vi,ms,sw',autoDisplay:false},'gt')}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=gtInit" async></script>
+<script>
+(function(){
+var f=document.getElementById("inq");if(!f)return;
+var b=f.querySelector("button[type=submit]"),s=document.getElementById("inq-status");
+f.addEventListener("submit",function(e){
+if(f.getAttribute("data-sending")){e.preventDefault();return;}
+e.preventDefault();
+var o={};new FormData(f).forEach(function(v,k){o[k]=v;});
+var lbl=b.textContent;b.disabled=true;b.textContent=b.getAttribute("data-wait")||lbl;
+fetch("https://formsubmit.co/ajax/mosobhy4999@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)})
+.then(function(r){return r.json();})
+.then(function(j){if(!j||(j.success!=="true"&&j.success!==true))throw new Error("bad");f.reset();f.style.display="none";s.hidden=false;s.textContent=b.getAttribute("data-done")||"Thank you.";})
+.catch(function(){f.setAttribute("data-sending","1");f.submit();});
+});
+})();
+</script>
 </body></html>
