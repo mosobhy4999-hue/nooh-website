@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mosobhy4999-hue.github.io/nooh-website/sitemap.xml
