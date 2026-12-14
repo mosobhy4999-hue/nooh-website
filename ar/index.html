@@ -66,6 +66,18 @@ summary{cursor:pointer;font-weight:600;color:var(--g)}details p{margin:10px 0 0;
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .cbox{background:#fff;border-top:3px solid var(--gold);border-radius:8px;padding:30px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .cbox p{margin:8px 0}.who{display:flex;align-items:center;gap:18px;margin-bottom:6px}.who img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}.who p{margin:0}
+.frm{background:#fff;border-top:3px solid var(--gold);border-radius:8px;padding:26px;box-shadow:0 4px 16px rgba(0,0,0,.06);margin-top:22px}
+.frm .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frm label{display:block;font-size:.85rem;font-weight:600;color:var(--g);margin-bottom:12px}
+.frm input,.frm select,.frm textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #d9d2c1;border-radius:6px;font:inherit;font-size:.95rem;background:#fffdf8;color:#26302b}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+.frm textarea{resize:vertical;min-height:104px}
+.frm button{border:0;cursor:pointer;font:inherit}
+.frm button:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.frm .note{font-size:.82rem;color:#6b7a71;margin:12px 0 0}
+.frm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ok{background:#eef6f0;border-inline-start:3px solid var(--gold);padding:14px 16px;border-radius:6px;color:var(--g);font-weight:600;margin:14px 0 0}
+@media(max-width:600px){.frm .row{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}.gal img{width:100%;height:280px;object-fit:cover;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 footer{background:var(--g2);color:#cfc6a8;text-align:center;padding:34px 20px;font-size:.9rem}
 footer img{height:54px;background:#fff;border-radius:8px;padding:6px;margin-bottom:10px}
@@ -224,7 +236,41 @@ nav a{margin-left:0;margin-right:22px}
 
 <section id="contact"><div class="contact">
 <div><span class="eyebrow">تواصل معنا</span><h2>اطلب عرض سعر</h2>
-<p class="lead">أخبرونا بالمنتج والكمية والوجهة. سنرد عليكم بالسعر والشروط.</p></div>
+<p class="lead">أخبرونا بالمنتج والكمية والوجهة. سنرد عليكم بالسعر والشروط.</p>
+<form id="inq" class="frm" action="https://formsubmit.co/mosobhy4999@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New quote request from the Orvia website">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_blacklist" value="casino, viagra, crypto investment, backlinks, seo services">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row">
+<label>الاسم<input type="text" name="name" autocomplete="name" required></label>
+<label>الشركة<input type="text" name="company" autocomplete="organization"></label>
+</div>
+<div class="row">
+<label>البريد الإلكتروني<input type="email" name="email" dir="ltr" autocomplete="email" required></label>
+<label>الدولة / الوجهة<input type="text" name="country" dir="ltr" autocomplete="country-name"></label>
+</div>
+<div class="row">
+<label>المنتج<select name="product">
+<option value="Fresh strawberries (trial pallet)">فراولة طازجة (باليت تجريبي)</option>
+<option value="IQF frozen strawberries">فراولة مجمدة IQF</option>
+<option value="IQF frozen blueberries">توت أزرق مجمد IQF</option>
+<option value="IQF frozen grapes">عنب مجمد IQF</option>
+<option value="IQF frozen mango">مانجو مجمدة IQF</option>
+<option value="IQF frozen pomegranate">رمان مجمد IQF</option>
+<option value="IQF frozen apricot">مشمش مجمد IQF</option>
+<option value="IQF frozen mixed fruit">فواكه مشكلة مجمدة IQF</option>
+<option value="IQF frozen mixed vegetables">خضروات مشكلة مجمدة IQF</option>
+<option value="Other / not sure yet">أخرى / مش متأكد لسه</option>
+</select></label>
+<label>الكمية / التعبئة<input type="text" name="quantity" dir="ltr" placeholder="مثال: باليت واحد، كراتين 5 كجم"></label>
+</div>
+<label>رسالتك<textarea name="message" rows="4" required placeholder="المنتج، الكمية، الوجهة، والتوقيت."></textarea></label>
+<button class="btn" type="submit" data-wait="جارٍ الإرسال..." data-done="شكرًا، وصلنا طلبك. هنرد عليك في خلال يوم عمل.">أرسل الطلب</button>
+<p class="note">بنرد في خلال يوم عمل. وتقدر تكلمنا على واتساب كمان.</p>
+<p id="inq-status" class="ok" role="status" aria-live="polite" hidden></p>
+</form></div>
 <div class="cbox"><div class="who"><img src="../10-mohamed.jpg" alt="محمد صبحي"><p><strong>محمد صبحي</strong><br>مدير التصدير ومدير العمليات</p></div>
 <p>البريد الإلكتروني: <a class="co-email" dir="ltr" href="mailto:mosobhy4999@gmail.com">mosobhy4999@gmail.com</a></p>
 <p>واتساب: <a dir="ltr" href="https://wa.me/201090283194">+20 109 028 3194</a></p>
@@ -237,5 +283,21 @@ nav a{margin-left:0;margin-right:22px}
 var COMPANY_EMAIL = "mosobhy4999@gmail.com"; // company email; switch to info@orvia.com.eg once the domain exists
 document.querySelectorAll("a.co-email").forEach(function(a){a.href="mailto:"+COMPANY_EMAIL;a.textContent=COMPANY_EMAIL});
 document.querySelectorAll("[data-product]").forEach(function(a){a.href="mailto:"+COMPANY_EMAIL+"?subject="+encodeURIComponent("Inquiry: "+a.getAttribute("data-product"))});
+</script>
+<script>
+(function(){
+var f=document.getElementById("inq");if(!f)return;
+var b=f.querySelector("button[type=submit]"),s=document.getElementById("inq-status");
+f.addEventListener("submit",function(e){
+if(f.getAttribute("data-sending")){e.preventDefault();return;}
+e.preventDefault();
+var o={};new FormData(f).forEach(function(v,k){o[k]=v;});
+var lbl=b.textContent;b.disabled=true;b.textContent=b.getAttribute("data-wait")||lbl;
+fetch("https://formsubmit.co/ajax/mosobhy4999@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)})
+.then(function(r){return r.json();})
+.then(function(j){if(!j||(j.success!=="true"&&j.success!==true))throw new Error("bad");f.reset();f.style.display="none";s.hidden=false;s.textContent=b.getAttribute("data-done")||"Thank you.";})
+.catch(function(){f.setAttribute("data-sending","1");f.submit();});
+});
+})();
 </script>
 </body></html>
