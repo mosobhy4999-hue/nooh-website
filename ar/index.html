@@ -237,12 +237,9 @@ nav a{margin-left:0;margin-right:22px}
 <section id="contact"><div class="contact">
 <div><span class="eyebrow">تواصل معنا</span><h2>اطلب عرض سعر</h2>
 <p class="lead">أخبرونا بالمنتج والكمية والوجهة. سنرد عليكم بالسعر والشروط.</p>
-<form id="inq" class="frm" action="https://formsubmit.co/mosobhy4999@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New quote request from the Orvia website">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_blacklist" value="casino, viagra, crypto investment, backlinks, seo services">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form id="inq" class="frm" action="https://flowform.to/mosobhy4999@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New quote request from the Orvia website (Arabic page)">
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row">
 <label>الاسم<input type="text" name="name" autocomplete="name" required></label>
 <label>الشركة<input type="text" name="company" autocomplete="organization"></label>
@@ -293,10 +290,11 @@ if(f.getAttribute("data-sending")){e.preventDefault();return;}
 e.preventDefault();
 var o={};new FormData(f).forEach(function(v,k){o[k]=v;});
 var lbl=b.textContent;b.disabled=true;b.textContent=b.getAttribute("data-wait")||lbl;
-fetch("https://formsubmit.co/ajax/mosobhy4999@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(o)})
-.then(function(r){return r.json();})
+var c=new AbortController();var tm=setTimeout(function(){c.abort();},12000);
+fetch("https://flowform.to/mosobhy4999@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f),signal:c.signal})
+.then(function(r){clearTimeout(tm);return r.json();})
 .then(function(j){if(!j||(j.success!=="true"&&j.success!==true))throw new Error("bad");f.reset();f.style.display="none";s.hidden=false;s.textContent=b.getAttribute("data-done")||"Thank you.";})
-.catch(function(){f.setAttribute("data-sending","1");f.submit();});
+.catch(function(){clearTimeout(tm);f.setAttribute("data-sending","1");f.submit();});
 });
 })();
 </script>
