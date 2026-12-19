@@ -154,7 +154,14 @@ nav a{margin-left:0;margin-right:22px}
 .pc .b{display:flex;flex-direction:column;flex:1}
 .pc .b>.btn{margin-top:auto;align-self:flex-start;margin-inline-end:auto;margin-inline-start:0}
 .pc p{margin:8px 0}
-.pimg{height:260px;background:linear-gradient(135deg,#0b2a1e,#1b4a35);color:#d4af37;display:flex;align-items:center;justify-content:center;font-family:'Cairo','Noto Naskh Arabic',Tahoma,sans-serif;font-size:1.35rem;letter-spacing:.05em;text-align:center;padding:0 18px}
+/* designed brand cards for the four products without photos */
+.pimg{height:260px;background:radial-gradient(120% 120% at 25% 15%,#1d4d37 0%,#12372a 45%,#0b241b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px;position:relative;overflow:hidden;color:#f6efdc}
+.pimg:before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,74,.45);border-radius:6px;pointer-events:none}
+.pimg .pmark{display:block;font:600 .6rem/1 Inter,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:#c9a24a;margin-bottom:12px}
+.pimg .pen{display:block;font-family:'Cairo','Noto Naskh Arabic',Tahoma,sans-serif;font-size:1.32rem;line-height:1.35;color:#f6efdc;direction:rtl}
+.pimg .par{display:block;font-family:'Playfair Display',serif;font-size:.95rem;color:#c9a24a;margin-top:7px;letter-spacing:.02em}
+.pimg .prule{display:block;width:46px;height:1px;background:rgba(201,162,74,.75);margin:14px 0 10px}
+.pimg .puse{display:block;font-family:'Cairo','Noto Naskh Arabic',Tahoma,sans-serif;font-size:.8rem;line-height:1.6;color:#d9d2c0;max-width:86%;direction:rtl}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chips span{background:#eef3ee;color:var(--g);border:1px solid #d7e2d9;border-radius:20px;padding:3px 11px;font-size:.8rem;font-weight:600}
 .pmeta{list-style:none;padding:0;margin:10px 0 18px;font-size:.92rem;color:#4b5a52}
@@ -295,7 +302,7 @@ header nav a.m-only{display:block;color:var(--gold);font-weight:600}
 <li><strong>الاستخدام:</strong> المخبوزات، الحلويات، منتجات الألبان، المربّى</li>
 </ul>
 <a class="btn" data-product="IQF Frozen Apricot" href="#contact">راسلونا بخصوص المشمش</a></div></div>
-<div class="pc"><div class="pimg">الجوافة المجمدة IQF</div><div class="b">
+<div class="pc"><div class="pimg"><span class="pmark">Orvia</span><span class="pen">الجوافة المجمدة</span><span class="par">IQF Frozen Guava</span><span class="prule"></span><span class="puse">العصائر والنكتار والحلويات ومنتجات الألبان</span></div><div class="b">
 <span class="badge">مجمدة IQF &middot; توريد</span><h3>الجوافة المجمدة IQF</h3>
 <p>جوافة مجمّدة بتقنية IQF (التجميد الفردي السريع) للمعالجين ومصانع الأغذية.</p>
 <div class="chips"><span>أنصاف</span><span>مكعبات</span></div>
@@ -325,7 +332,7 @@ header nav a.m-only{display:block;color:var(--gold);font-weight:600}
 <li><strong>الاستخدام:</strong> الشوربات، الوجبات الجاهزة، التموين، عبوات التجزئة</li>
 </ul>
 <a class="btn" data-product="IQF Frozen Mixed Vegetables" href="#contact">راسلونا بخصوص الخضروات المشكّلة</a></div></div>
-<div class="pc"><div class="pimg">البروكلي المجمد IQF</div><div class="b">
+<div class="pc"><div class="pimg"><span class="pmark">Orvia</span><span class="pen">البروكلي المجمد</span><span class="par">IQF Frozen Broccoli</span><span class="prule"></span><span class="puse">الشوربات والوجبات الجاهزة والتموين وعبوات التجزئة</span></div><div class="b">
 <span class="badge">مجمدة IQF &middot; توريد</span><h3>البروكلي المجمد IQF</h3>
 <p>زهرات بروكلي مجمّدة بتقنية IQF (التجميد الفردي السريع) للمعالجين ومصانع الأغذية.</p>
 <div class="chips"><span>زهرات 20-40 مم</span><span>زهرات 40-60 مم</span></div>
@@ -335,7 +342,7 @@ header nav a.m-only{display:block;color:var(--gold);font-weight:600}
 <li><strong>الاستخدام:</strong> الشوربات، الوجبات الجاهزة، التموين، عبوات التجزئة</li>
 </ul>
 <a class="btn" data-product="IQF Frozen Broccoli" href="#contact">راسلونا بخصوص البروكلي</a></div></div>
-<div class="pc"><div class="pimg">القرنبيط المجمد IQF</div><div class="b">
+<div class="pc"><div class="pimg"><span class="pmark">Orvia</span><span class="pen">القرنبيط المجمد</span><span class="par">IQF Frozen Cauliflower</span><span class="prule"></span><span class="puse">الشوربات والوجبات الجاهزة والتموين وعبوات التجزئة</span></div><div class="b">
 <span class="badge">مجمدة IQF &middot; توريد</span><h3>القرنبيط المجمد IQF</h3>
 <p>زهرات قرنبيط مجمّدة بتقنية IQF (التجميد الفردي السريع) للمعالجين ومصانع الأغذية.</p>
 <div class="chips"><span>زهرات 20-40 مم</span><span>زهرات 40-60 مم</span></div>
@@ -345,7 +352,7 @@ header nav a.m-only{display:block;color:var(--gold);font-weight:600}
 <li><strong>الاستخدام:</strong> الشوربات، الوجبات الجاهزة، التموين، عبوات التجزئة</li>
 </ul>
 <a class="btn" data-product="IQF Frozen Cauliflower" href="#contact">راسلونا بخصوص القرنبيط</a></div></div>
-<div class="pc"><div class="pimg">الخرشوف المجمد IQF</div><div class="b">
+<div class="pc"><div class="pimg"><span class="pmark">Orvia</span><span class="pen">الخرشوف المجمد</span><span class="par">IQF Frozen Artichoke</span><span class="prule"></span><span class="puse">التموين والوجبات الجاهزة والسلطات وخدمات الطعام</span></div><div class="b">
 <span class="badge">مجمدة IQF &middot; توريد</span><h3>الخرشوف المجمد IQF</h3>
 <p>خرشوف مجمّد بتقنية IQF (التجميد الفردي السريع) للمعالجين والتموين وخدمات الطعام.</p>
 <div class="chips"><span>قلوب (bottoms)</span><span>أرباع (quarters)</span></div>
